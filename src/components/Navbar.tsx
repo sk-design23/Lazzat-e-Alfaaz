@@ -58,12 +58,12 @@ export default function Navbar({ onJoin }: { onJoin: () => void }) {
         borderBottom: scrolled ? '1px solid rgba(42,42,42,0.8)' : '1px solid transparent',
       }}
     >
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+      <div className="max-w-[1400px] mx-auto px-4 md:px-6 lg:px-10 h-14 md:h-16 flex items-center justify-between">
         {/* Logo — goes home on click */}
         <a
           href="/"
           onClick={handleLogoClick}
-          className="font-playfair text-ink text-xl tracking-tight hover:text-gold transition-colors duration-200"
+          className="font-playfair text-ink text-lg md:text-xl tracking-tight hover:text-gold transition-colors duration-200"
           style={{ fontWeight: 500 }}
         >
           Lazzat-e-Alfaaz
@@ -94,7 +94,7 @@ export default function Navbar({ onJoin }: { onJoin: () => void }) {
           )}
         </div>
 
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-3 md:gap-5">
           <a
             href="https://instagram.com"
             target="_blank"
@@ -102,11 +102,13 @@ export default function Navbar({ onJoin }: { onJoin: () => void }) {
             aria-label="Instagram"
             className="text-gold hover:opacity-80 transition-opacity"
           >
-            <InstagramLogo size={26} weight="regular" />
+            <div className="w-[20px] h-[20px] md:w-[26px] md:h-[26px] flex items-center justify-center">
+              <InstagramLogo size="100%" weight="regular" />
+            </div>
           </a>
           <button
             onClick={onJoin}
-            className="font-dm text-sm text-ink px-5 py-2 rounded-lg border border-gold/60 hover:border-gold hover:text-gold hover:-translate-y-0.5 transition-all duration-150"
+            className="font-dm text-xs md:text-sm text-ink px-3 py-1.5 md:px-5 md:py-2 rounded-md md:rounded-lg border border-gold/60 hover:border-gold hover:text-gold hover:-translate-y-0.5 transition-all duration-150"
           >
             Join Community
           </button>
