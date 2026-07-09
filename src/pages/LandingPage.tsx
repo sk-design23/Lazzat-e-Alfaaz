@@ -2,13 +2,15 @@ import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import CommunityNumbers from '../components/CommunityNumbers';
 import Trust from '../components/Trust';
-import VideoWall from '../components/VideoWall';
-import Gallery from '../components/Gallery';
-import SocialStrip from '../components/SocialStrip';
-import AppComingSoon from '../components/AppComingSoon';
-import CompetitionBanner from '../components/CompetitionBanner';
-import JourneySection from '../components/JourneySection';
-import Footer from '../components/Footer';
+import { lazy, Suspense } from 'react';
+
+const VideoWall = lazy(() => import('../components/VideoWall'));
+const Gallery = lazy(() => import('../components/Gallery'));
+const SocialStrip = lazy(() => import('../components/SocialStrip'));
+const AppComingSoon = lazy(() => import('../components/AppComingSoon'));
+const CompetitionBanner = lazy(() => import('../components/CompetitionBanner'));
+const JourneySection = lazy(() => import('../components/JourneySection'));
+const Footer = lazy(() => import('../components/Footer'));
 import { motion } from 'framer-motion';
 
 const sectionVariants = {
@@ -67,38 +69,40 @@ export default function LandingPage({ onEnterCompetition }: { onEnterCompetition
 
       <SectionDivider idx={2} />
 
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={sectionVariants}>
-        <VideoWall />
-      </motion.div>
+      <Suspense fallback={<div className="h-24" />}>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={sectionVariants}>
+          <VideoWall />
+        </motion.div>
 
-      <SectionDivider idx={3} />
+        <SectionDivider idx={3} />
 
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={sectionVariants}>
-        <Gallery />
-      </motion.div>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={sectionVariants}>
+          <Gallery />
+        </motion.div>
 
-      <SectionDivider idx={4} />
+        <SectionDivider idx={4} />
 
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={sectionVariants}>
-        <SocialStrip />
-      </motion.div>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={sectionVariants}>
+          <SocialStrip />
+        </motion.div>
 
-      <SectionDivider idx={0} />
+        <SectionDivider idx={0} />
 
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={sectionVariants}>
-        <AppComingSoon />
-      </motion.div>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={sectionVariants}>
+          <AppComingSoon />
+        </motion.div>
 
-      <SectionDivider idx={1} />
+        <SectionDivider idx={1} />
 
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={sectionVariants}>
-        <CompetitionBanner onWrite={onEnterCompetition} />
-      </motion.div>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={sectionVariants}>
+          <CompetitionBanner onWrite={onEnterCompetition} />
+        </motion.div>
 
-      {/* Journey Section — roadmap cards, below competition */}
-      <JourneySection />
+        {/* Journey Section — roadmap cards, below competition */}
+        <JourneySection />
 
-      <Footer />
+        <Footer />
+      </Suspense>
     </div>
   );
 }
